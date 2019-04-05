@@ -1,4 +1,3 @@
-# **Getting Started**
 ## **Installation**
 
 Install the package with npm:
