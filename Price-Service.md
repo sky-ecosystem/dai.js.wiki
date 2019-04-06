@@ -1,4 +1,4 @@
-## Retrieve
+## Summary
 
 Retrieve the PriceService through `Maker.service('price')`.
 The PriceService exposes the collateral and governance tokens' price information that is reported by the oracles in the Maker system.
