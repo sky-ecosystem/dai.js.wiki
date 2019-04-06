@@ -1,12 +1,12 @@
-1.[Introduction to Dai.js](https://github.com/makerdao/dai.js/wiki)
+1. [Introduction to Dai.js](https://github.com/makerdao/dai.js/wiki)
 
-2.[Getting Started](https://github.com/makerdao/dai.js/wiki/Getting-Started)
+2. [Getting Started](https://github.com/makerdao/dai.js/wiki/Getting-Started)
 
-3.[Maker](https://github.com/makerdao/dai.js/wiki/Maker)
+3. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
-4.[Collateral Dept Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position-(CDP))
+4. [Collateral Dept Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position-(CDP))
 
-5.[Price Service](https://github.com/makerdao/dai.js/wiki/Price-Service)
+5. [Price Service](https://github.com/makerdao/dai.js/wiki/Price-Service)
 
 6. [ETH CDP Service](https://github.com/makerdao/dai.js/wiki/ETH-CDP-Service)
 
