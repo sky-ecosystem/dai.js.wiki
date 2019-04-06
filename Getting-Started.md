@@ -1,12 +1,14 @@
 ## **Installation**
 
 Install the package with npm:
+
 `npm install @makerdao/dai`
+
 Once it's installed, import the module into your project as shown on the right.
 
 
     import Maker from '@makerdao/dai';
-    // or:
+    // or
     const Maker = require('@makerdao/dai');
 
 **UMD**
