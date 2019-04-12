@@ -1,6 +1,5 @@
 ## Summary 
-Now that you've used `maker` to either open a new CDP or retrieve an existing one, you can use the returned `cdp` object to call functions on it.
-
+After using a Maker instance to either open a new CDP or retrieve an existing one, you can use the returned `cdp` object to call functions on it.
 
 ## Properties
 
