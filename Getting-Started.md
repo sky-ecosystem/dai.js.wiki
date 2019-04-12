@@ -1,6 +1,6 @@
 ## **Installation**
 
-Install the package with npm:
+Install the package with npm in your terminal:
 
 `npm install @makerdao/dai`
 
