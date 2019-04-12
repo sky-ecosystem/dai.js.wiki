@@ -9,16 +9,17 @@ Available presets are listed below, with the required options for each shown on 
   - Use Web3.providers.HttpProvider.
 - `'test'`
   - Use a local testnet (e.g. Ganache) running at `http://127.0.0.1:2000`, and sign transactions using testnet-managed keys.
-  - 
-    const makerBrowser = await Maker.create('browser');
-    
-    const makerHttp = await Maker.create('http', {
-      privateKey: YOUR_PRIVATE_KEY,
-      url: 'https://kovan.infura.io/v3/YOUR_INFURA_PROJECT_ID'
-    });
-    
-    const makerTest = await Maker.create('test');
 
+```js
+const makerBrowser = await Maker.create('browser');
+
+const makerHttp = await Maker.create('http', {
+  privateKey: YOUR_PRIVATE_KEY,
+  url: 'https://kovan.infura.io/v3/YOUR_INFURA_PROJECT_ID'
+});
+
+const makerTest = await Maker.create('test');
+```
 
 ## **Options**
 
@@ -40,31 +41,33 @@ Available presets are listed below, with the required options for each shown on 
   - Number of blocks to wait after a transaction has been mined when calling `confirm`. See [transactions](https://makerdao.com/documentation/#transactions) for further explanation. Defaults to 5.
 - `log`
   - Set this to `false` to reduce the verbosity of logging.
-  
-    const maker = await Maker.create('http', {
-      privateKey: YOUR_PRIVATE_KEY, // '0xabc...'
-      url: 'http://some-ethereum-rpc-node.net',
-      provider: {
-        type: 'HTTP', // or 'TEST'
-        network: 'kovan'
-      },
-      web3: {
-        statusTimerDelay: 2000,
-        confirmedBlockCount: 8
-        transactionSettings: {
-          gasPrice: 12000000000
-        }
-      },
-      log: false
-    });
+```js
+const maker = await Maker.create('http', {
+  privateKey: YOUR_PRIVATE_KEY, // '0xabc...'
+  url: 'http://some-ethereum-rpc-node.net',
+  provider: {
+    type: 'HTTP', // or 'TEST'
+    network: 'kovan'
+  },
+  web3: {
+    statusTimerDelay: 2000,
+    confirmedBlockCount: 8
+    transactionSettings: {
+      gasPrice: 12000000000
+    }
+  },
+  log: false
+});
+```
 
 
 ## **authenticate**
 
 After creating your Maker instance, and before using any other methods, run this. It makes sure all services are initialized, connected to any remote API's, and properly authenticated.
 
-
-    await maker.authenticate();
+```js
+await maker.authenticate();
+```
 
 
 ## **service**
@@ -74,8 +77,9 @@ After creating your Maker instance, and before using any other methods, run this
 - **Returns:** service object
 
 The service function can be used to access services that were injected into your instance of `maker`. See the service documentation sections below.
-
-    const priceService = maker.service('price');
+```js
+const priceService = maker.service('price');
+```
 
 
 ## **openCdp**
@@ -87,9 +91,9 @@ The service function can be used to access services that were injected into your
 `maker.openCdp()` will create a new CDP, and then return the CDP object, which can be used to access other CDP functionality.
 The promise will resolve when the transaction is mined.
 
-
-    const newCdp = await maker.openCdp();
-
+```js
+const newCdp = await maker.openCdp();
+```
 
 ## **getCdp**
 
@@ -99,9 +103,9 @@ The promise will resolve when the transaction is mined.
 
 `maker.getCdp(id)` creates a CDP object for an existing CDP. The CDP object can then be used to interact with your CDP.
 
-
-    const cdp = await maker.getCdp(614);
-
+```js
+const cdp = await maker.getCdp(614);
+```
 
 ## **Units**
 
@@ -121,44 +125,44 @@ Useful instance methods:
 - **toString**: show the value in human-readable form, e.g. "500 USD/ETH".
 
 
-    import Maker from '@makerdao/dai';
-    const {
-      MKR,
-      DAI,
-      ETH,
-      WETH,
-      PETH,
-      USD_ETH,
-      USD_MKR,
-      USD_DAI
-    } = Maker;
-    
-    // These are all identical:
-    
-    // each method has a default type
-    cdp.lockEth(0.25);
-    cdp.lockEth('0.25');
-    
-    // you can pass in a currency unit instance
-    cdp.lockEth(ETH(0.25));
-    cdp.lockEth(ETH.wei(250000000000000000));
-    
-    // you can pass the unit as an options argument
-    cdp.lockEth(0.25, { unit: ETH });
-    cdp.lockEth(250000000000000000, { unit: ETH.wei });
-    
-    const eth = ETH(5);
-    eth.toString() == '5.00 ETH';
-    
-    const price = USD_ETH(500);
-    price.toString() == '500.00 USD/ETH';
-    
-    // multiplication handles units
-    const usd = eth.times(price);
-    usd.toString() == '2500.00 USD';
-    
-    // division does too
-    const eth2 = usd.div(eth);
-    eth2.isEqual(eth);
-    
+```js
+import Maker from '@makerdao/dai';
+const {
+  MKR,
+  DAI,
+  ETH,
+  WETH,
+  PETH,
+  USD_ETH,
+  USD_MKR,
+  USD_DAI
+} = Maker;
 
+// These are all identical:
+
+// each method has a default type
+cdp.lockEth(0.25);
+cdp.lockEth('0.25');
+
+// you can pass in a currency unit instance
+cdp.lockEth(ETH(0.25));
+cdp.lockEth(ETH.wei(250000000000000000));
+
+// you can pass the unit as an options argument
+cdp.lockEth(0.25, { unit: ETH });
+cdp.lockEth(250000000000000000, { unit: ETH.wei });
+
+const eth = ETH(5);
+eth.toString() == '5.00 ETH';
+
+const price = USD_ETH(500);
+price.toString() == '500.00 USD/ETH';
+
+// multiplication handles units
+const usd = eth.times(price);
+usd.toString() == '2500.00 USD';
+
+// division does too
+const eth2 = usd.div(eth);
+eth2.isEqual(eth);
+```
