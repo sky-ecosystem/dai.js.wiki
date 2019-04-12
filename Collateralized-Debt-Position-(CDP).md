@@ -1,12 +1,10 @@
-## Summary 
 After using a Maker instance to either open a new CDP or retrieve an existing one, you can use the returned `cdp` object to call functions on it.
 
 ## Properties
 
 **`id`**
 
-This is the ID of the CDP object. You can pass this ID to [Maker.getCdp](https://makerdao.com/documentation/#getcdp).
-
+This is the ID of the CDP object. You can pass this ID to [Maker.getCdp](Maker#getcdp).
 
 ## getDebtValue
 
