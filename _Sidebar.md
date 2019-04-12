@@ -2,6 +2,8 @@
 
 1. [Getting Started](https://github.com/makerdao/dai.js/wiki/Getting-Started)
 
+#### Basic usage
+
 1. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
 1. [Collateralized Debt Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position-(CDP))
@@ -10,17 +12,23 @@
 
 1. [ETH CDP Service](https://github.com/makerdao/dai.js/wiki/ETH-CDP-Service)
 
-1. [Exchange Service](https://github.com/makerdao/dai.js/wiki/Exchange-Service)
-
 1. [System Status](https://github.com/makerdao/dai.js/wiki/System-Status)
+
+1. [Currency Units](https://github.com/makerdao/dai.js/wiki/Currency-units)
 
 1. [Events](https://github.com/makerdao/dai.js/wiki/Events)
 
 1. [Transactions](https://github.com/makerdao/dai.js/wiki/Transactions)
 
+#### Advanced Usage
+
+1. [Exchange Service](https://github.com/makerdao/dai.js/wiki/Exchange-Service)
+
 1. [Multiple Accounts](https://github.com/makerdao/dai.js/wiki/Using-Multiple-Accounts)
 
-1. [DS Proxy](https://github.com/makerdao/dai.js/wiki/Using-DS-Proxy)
+1. [DSProxy](https://github.com/makerdao/dai.js/wiki/Using-DS-Proxy)
+
+#### Developing
 
 1. [Developing](https://github.com/makerdao/dai.js/wiki/Developing)
 
