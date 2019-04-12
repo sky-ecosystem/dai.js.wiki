@@ -56,4 +56,4 @@ const eth2 = usd.div(eth);
 eth2.isEqual(eth);
 ```
 
-These helper classes can also be used independently of Dai.js, via the [@makerdao/currency](https://www.npmjs.com/package/@makerdao/currency) NPM module.
+If you would like to use these helper classes outside of Dai.js, check out [@makerdao/currency](https://github.com/makerdao/currency).
