@@ -8,8 +8,7 @@ This is the ID of the CDP object. You can pass this ID to [Maker.getCdp](Maker#g
 
 ## getDebtValue
 
-
-- **Params:** [currency unit](https://makerdao.com/documentation/#units) (optional)
+- **Params:** [currency unit](Currency-units) (optional)
 - **Returns:** promise (resolves to the amount of outstanding debt)
 
 `cdp.getDebtValue()` returns the amount of debt that has been borrowed against the collateral in the CDP. By default it returns the amount of Dai as a [currency unit](https://makerdao.com/documentation/#units), but can return the equivalent in USD if the first argument is `Maker.USD`.
@@ -19,11 +18,9 @@ const daiDebt = await cdp.getDebtValue();
 const usdDebt = await cdp.getDebtValue(Maker.USD);
 ```
 
-
 ## getGovernanceFee
 
-
-- **Params:** [currency unit](https://makerdao.com/documentation/#units) (optional)
+- **Params:** [currency unit](Currency-units) (optional)
 - **Returns:** promise (resolves to the value of the accrued governance fee in USD)
 
 `cdp.getGovernanceFee()` returns the value of the accrued governance fee. By default it returns the amount of MKR as a [currency unit](https://makerdao.com/documentation/#units), but can return the equivalent in USD if the first argument is `Maker.USD`.
@@ -34,7 +31,6 @@ const usdDebt = await cdp.getDebtValue(Maker.USD);
 const mkrFee = await cdp.getGovernanceFee();
 const usdFee = await cdp.getGovernanceFee(Maker.USD);
 ```
-
 
 ## getCollateralizationRatio
 
@@ -47,7 +43,6 @@ const usdFee = await cdp.getGovernanceFee(Maker.USD);
 const ratio = await cdp.getCollateralizationRatio();
 ```
 
-
 ## **getLiquidationPrice**
 
 - **Params:** none
@@ -59,11 +54,9 @@ const ratio = await cdp.getCollateralizationRatio();
     const ratio = await cdp.getLiquidationPrice();
 ```
 
-
 ## getCollateralValue
 
-
-- **Params:** [currency unit](https://makerdao.com/documentation/#units) (optional)
+- **Params:** [currency unit](Currency-units) (optional)
 - **Returns:** promise (resolves to collateral amount)
 
 `cdp.getCollateralValue()` returns the value of the collateral in the CDP. By default it returns the amount of ETH as a [currency unit](https://makerdao.com/documentation/#units), but can return the equivalent in PETH or USD depending on the first argument.
@@ -85,7 +78,6 @@ const usdCollateral = await cdp.getCollateralValue(Maker.USD);
 const ratio = await cdp.isSafe();
 ```
 
-
 ## enoughMkrToWipe
 
 - **Params:** amount of Dai to wipe
@@ -97,9 +89,7 @@ const ratio = await cdp.isSafe();
 const enoughMkrToWipe = await cdp.enoughMkrToWipe(10000000000000000000, DAI.wei);
 ```
 
-
 ## lockEth
-
 
 - **Params:** amount to lock in the CDP, in units defined by the price service.
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
@@ -114,9 +104,7 @@ return await cdp.lockEth(10000000000000000000, ETH.wei);
 return await cdp.lockEth(100, ETH);
 ```
 
-
 ## drawDai
-
 
 - **Params:** amount to draw (in Dai, as string)
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
@@ -130,7 +118,6 @@ return await cdp.drawDai(100, DAI);
 ```
 
 ## wipeDai
-
 
 - **Params:** amount to repay (in Dai, as string)
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
