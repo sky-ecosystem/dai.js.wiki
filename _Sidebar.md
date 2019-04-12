@@ -4,7 +4,7 @@
 
 1. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
-1. [Collateral Dept Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position-(CDP))
+1. [Collateralized Debt Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position-(CDP))
 
 1. [Price Service](https://github.com/makerdao/dai.js/wiki/Price-Service)
 
