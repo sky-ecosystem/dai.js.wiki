@@ -41,8 +41,7 @@ const usdFee = await cdp.getGovernanceFee(Maker.USD);
 
 ## getCollateralizationRatio
 
-**Params:** none
-
+- **Params:** none
 - **Returns:** promise (resolves to the collateralization ratio)
 
 `cdp.getCollateralizationRatio()` returns the USD value of the collateral in the CDP divided by the USD value of the Dai debt for the CDP, e.g. `2.5`.
@@ -54,8 +53,7 @@ const ratio = await cdp.getCollateralizationRatio();
 
 ## **getLiquidationPrice**
 
-**Params:** none
-
+- **Params:** none
 - **Returns:** promise (resolves to the liquidation price)
 
 `cdp.getLiquidationPrice()` returns the price of Ether in USD that causes the CDP to become unsafe (able to be liquidated), all other factors constant. It returns a `USD_ETH` [price unit](https://makerdao.com/documentation/#units).
@@ -81,8 +79,7 @@ const usdCollateral = await cdp.getCollateralValue(Maker.USD);
 
 ## isSafe
 
-**Params:** none
-
+- **Params:** none
 - **Returns:** promise (resolves to boolean)
 
 `cdp.isSafe()` returns true if the cdp is safe, that is, if the USD value of its collateral is greater than or equal to USD value of the its debt multiplied by the liquidation ratio.
@@ -94,8 +91,7 @@ const ratio = await cdp.isSafe();
 
 ## enoughMkrToWipe
 
-**Params:** amount of Dai to wipe
-
+- **Params:** amount of Dai to wipe
 - **Returns:** promise (resolves to boolean)
 
 `cdp.enoughMkrToWipe(dai)` returns true if the current account owns enough MKR to wipe the specified amount of Dai from the CDP.
@@ -167,8 +163,7 @@ return await cdp.freePeth(10000000000000000000, PETH.wei);
 
 ## give
 
-**Params:** Ethereum address (string)
-
+- **Params:** Ethereum address (string)
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
 `cdp.give(address)` transfers ownership of the CDP from the current owner to the address you provide as an argument.
@@ -179,8 +174,7 @@ return await cdp.give('0x046ce6b8ecb159645d3a605051ee37ba93b6efcc');
 
 ## shut
 
-**Params:** none
-
+- **Params:** none
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
 `cdp.shut()` wipes all remaining dai, frees all remaining collateral, and deletes the CDP. This will fail if the caller does not have enough DAI and MKR to wipe all debt.
@@ -191,8 +185,7 @@ return await cdp.shut();
 
 ## **bite**
 
-**Params:** none
-
+- **Params:** none
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
 `cdp.bite()` will initiate the liquidation process of an undercollateralized CDP
