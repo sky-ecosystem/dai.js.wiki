@@ -1,10 +1,10 @@
 ## Summary
 
-The `DSProxyService` includes all the functionality necessary for interacting with both types of proxies found in Maker products: **profile proxies** and **forwarding proxies**.
+The `DSProxyService` includes all the functionality necessary for interacting with both types of proxy contracts used in Maker products: **profile proxies** and **forwarding proxies**.
 
 Forwarding proxies are simple contracts that aggregate function calls in the body of a single method. These are used in the [CDP Portal](https://github.com/makerdao/sai-proxy) and [Oasis Direct](https://github.com/makerdao/oasis-direct-proxy) in order to allow users to execute multiple transactions atomically, which is both safer and more user-friendly than implementing several steps as discrete transactions.
 
-```js
+```solidity
 // Forwarding proxy
 
 function lockAndDraw(address tub_, bytes32 cup, uint wad) public payable {
@@ -48,7 +48,7 @@ If the `currentAccount` (according the `Web3Service`) has already deployed a DSP
 This function should be used to check whether a user has a proxy before attempting to build one.
 
 ```js
-asnyc function getProxy() {
+async function getProxy() {
   return maker.service('proxy').currentProxy();
 }
 ```
