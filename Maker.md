@@ -29,8 +29,8 @@ const makerTest = await Maker.create('test');
 - `url`
   - The URL of the node to connect to. Only used when `provider.type` is `"HTTP"`.
 - `provider.type`
-  - `"TEST"`: connect to a local test blockchain at 'http://127.1:2000'
   - `"HTTP"`: connect to an Ethereum node via any arbitrary url
+  - `"BROWSER"`: try `window.web3` or `window.ethereum.enable()`
 - `web3.statusTimerDelay`
   - Number in milliseconds that represents how often the blockchain connection and account authentication is checked. This allows the library to move out of an authenticated or connected state when it discovers it no longer has access to unlocked accounts, or can no longer connect to a node.
   - Default value: 5000 (5 seconds)
@@ -46,7 +46,7 @@ const maker = await Maker.create('http', {
   privateKey: YOUR_PRIVATE_KEY, // '0xabc...'
   url: 'http://some-ethereum-rpc-node.net',
   provider: {
-    type: 'HTTP', // or 'TEST'
+    type: 'HTTP',
     network: 'kovan'
   },
   web3: {
@@ -166,3 +166,5 @@ usd.toString() == '2500.00 USD';
 const eth2 = usd.div(eth);
 eth2.isEqual(eth);
 ```
+
+These helper classes can also be used independently of Dai.js, as the [@makerdao/currency](https://www.npmjs.com/package/@makerdao/currency) NPM module.
