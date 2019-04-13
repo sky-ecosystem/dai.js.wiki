@@ -1,5 +1,5 @@
 
-### Getting Started with Dai.js
+### Dai.js Library
 
 1. [Introduction to Dai.js](https://github.com/makerdao/dai.js/wiki)
 
