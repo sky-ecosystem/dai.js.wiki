@@ -1,3 +1,5 @@
+## Summary
+
 Methods that take numerical values as input can also take instances of token classes that the library provides. These are useful for managing precision, keeping track of units, and passing in wei values.
 Most methods that return numerical values return them wrapped in one of these classes.
 There are two types:
