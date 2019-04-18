@@ -1,4 +1,4 @@
-## Transaction Object Lifecycle Hooks
+## Summary: Transaction Object Lifecycle Hooks
 
 The `transactionManager` service is used to access and monitor `TransactionObjects` which can be used to track a transaction's status as it propagates through the blockchain. `TransactionObjects` have methods which trigger callbacks in the event of a transaction's status being `pending`, `mined`, `confirmed` or `error`.
 
