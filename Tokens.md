@@ -1,5 +1,3 @@
-# Tokens
-
 ## Summary 
 
 Get a token object through the getToken(tokenSymbol) function on the tokenService
