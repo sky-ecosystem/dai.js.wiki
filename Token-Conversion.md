@@ -1,83 +1,90 @@
-## Summary
+## Summary 
 
 Get the token conversion service with maker.service('conversion').
 
-```javascript
+```js
 const conversionService = maker.service('conversion');
 ```
 
 The token conversion service offers functions to convert between Eth, Weth and Peth, handling allowances when necessary.
 
-## **convertEthToWeth**
+### convertEthToWeth
 
-```javascript
-return await conversionService.convertEthToWeth(10);
+```js
+return await conversionService.convertEthToWeth(ETH(10));
 ```
 
-* **Params:** amount of Eth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
+* Params: amount of Eth to convert
+* Returns: promise (resolves to transactionObject once mined)
+
+**Note:** this is the same as weth.deposit
 
 `convertEthToWeth` deposits ETH into the WETH contract
 
-## **convertWethToPeth**
 
-```javascript
-return await conversionService.convertWethToPeth(10);
+### convertWethToPeth
+
+```js
+return await conversionService.convertWethToPeth(WETH(10));
 ```
 
-* **Params:** amount of Weth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
+* Params: amount of Weth to convert
+* Returns: promise (resolves to transactionObject once mined)
 
-`convertWethToPeth()` joins WETH into PETH, first giving token allowance if necessary
+`convertWethToPeth` joins WETH into PETH, first giving token allowance if necessary.
 
-**Note:** this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
+**Note:** this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both. See Using DsProxy for executing multiple transactions atomically. Also, peth.join can be called instead if you do not want the allowance to be set first automatically.
 
-## **convertEthToPeth**
 
-```javascript
-return await conversionService.convertEthToPeth(10);
+### convertEthToPeth
+
+```js
+return await conversionService.convertEthToPeth(ETH(10));
+```
+* Params: amount of Eth to convert
+* Returns: promise (resolves to transactionObject once mined)
+
+`convertEthToPeth` awaits convertEthToWeth, then calls convertWethToPeth
+
+**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all. See Using DsProxy for executing multiple transactions atomically.
+
+### convertWethToEth
+
+```js
+return await conversionService.convertconvertWethToEth(WETH(10));
 ```
 
-* **Params:** amount of Eth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
-
-`convertEthToPeth()` awaits `convertEthToWeth`, then calls `convertWethToPeth`
-
-**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
-
-## **convertWethToEth**
-
-```javascript
-return await conversionService.convertconvertWethToEth(10);
-```
-
-* **Params:** amount of Weth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
+* Params: amount of Weth to convert
+* Returns: promise (resolves to transactionObject once mined)
 
 `convertWethToEth` withdraws Eth from Weth contract
 
-## **convertPethToWeth**
+**Note:** this is the same as weth.withdraw
 
-```javascript
-return await conversionService.convertPethToWeth(10);
+
+### convertPethToWeth
+
+```js
+return await conversionService.convertPethToWeth(PETH(10));
 ```
 
-* **Params:** amount of Peth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
+* Params: amount of Peth to convert
+* Returns: promise (resolves to transactionObject once mined)
 
-`convertPethToWeth()` exits PETH into WETH, first giving token allowance if necessary
+`convertPethToWeth` exits PETH into WETH, first giving token allowance if necessary
 
-**Note:** This process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
+**Note:** this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both. See Using DsProxy for executing multiple transactions atomically. Also, peth.exit can be called instead if you do not want the allowance to be set first automatically.
 
-## **convertPethToEth**
+### convertPethToEth
 
-```javascript
-return await conversionService.convertPethToEth(10);
+```js
+return await conversionService.convertPethToEth(PETH(10));
 ```
+* Params: amount of Peth to convert
+* Returns: promise (resolves to transactionObject once mined)
 
-* **Params:** amount of Peth to convert
-* **Returns:** promise (resolves to [`transactionObject`](#transactions) once mined)
+`convertPethToEth` awaits convertPethToWeth, then calls convertWethToEth
 
-`convertPethToEth()` awaits `convertPethToWeth`, then calls `convertWethToEth`
+**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all. See Using DsProxy for executing multiple transactions atomically.
 
-**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
+### 
