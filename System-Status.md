@@ -23,7 +23,7 @@ To access system status information, retrieve the ETH CDP Service through Maker.
 
 - **Returns:** promise (resolves to target price)
 
-`getTargetPrice()` returns the target price of Dai in USD, that is, the value to which Dai is soft-pegged, e.g. 1.0
+`getTargetPrice()` returns the target price of Dai in USD, that is, the value to which Dai is soft-pegged, which historically has been 1.  It returns a `USD_DAI` [price unit](#units).
 
 ```js
 const targetPrice = await ethCdp.getTargetPrice();
