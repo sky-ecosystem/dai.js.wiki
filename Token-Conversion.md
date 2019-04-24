@@ -2,6 +2,9 @@
 
 Get the token conversion service with maker.service('conversion').
 
+```javascript
+const conversionService = maker.service('conversion');
+```
 
 The token conversion service offers functions to convert between Eth, Weth and Peth, handling allowances when necessary.
 
@@ -27,7 +30,7 @@ return await conversionService.convertWethToPeth(10);
 
 `convertWethToPeth()` joins WETH into PETH, first giving token allowance if necessary
 
-*Note: this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.*
+**Note:** this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
 
 ## **convertEthToPeth**
 
@@ -40,7 +43,7 @@ return await conversionService.convertEthToPeth(10);
 
 `convertEthToPeth()` awaits `convertEthToWeth`, then calls `convertWethToPeth`
 
-*Note: this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.*
+**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
 
 ## **convertWethToEth**
 
@@ -64,7 +67,7 @@ return await conversionService.convertPethToWeth(10);
 
 `convertPethToWeth()` exits PETH into WETH, first giving token allowance if necessary
 
-*Note: this process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.*
+**Note:** This process is not atomic if a token allowance needs to be set, so it's possible for one of the transactions to succeed but not both.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
 
 ## **convertPethToEth**
 
@@ -77,4 +80,4 @@ return await conversionService.convertPethToEth(10);
 
 `convertPethToEth()` awaits `convertPethToWeth`, then calls `convertWethToEth`
 
-*Note: this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.*
+**Note:** this process is not atomic, so it's possible for some of the transactions to succeed but not all.  See [Using DsProxy](#proxy-service) for executing multiple transactions atomically.
