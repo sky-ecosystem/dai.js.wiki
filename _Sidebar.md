@@ -31,6 +31,15 @@
 
 1. [DSProxy](https://github.com/makerdao/dai.js/wiki/Using-DS-Proxy)
 
+#### Plugins 
+
+1. [Basic usage]()
+
+1. [Links to available plugins]()
+
+1. [Building your own plugin]()
+
+
 #### Developing
 
 1. [Developing](https://github.com/makerdao/dai.js/wiki/Developing)
