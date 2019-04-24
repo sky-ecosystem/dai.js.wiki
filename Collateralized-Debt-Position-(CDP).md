@@ -161,7 +161,7 @@ return await cdp.give('0x046ce6b8ecb159645d3a605051ee37ba93b6efcc');
 - **Params:** none
 - **Returns:** promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
-`cdp.shut()` wipes all remaining dai, frees all remaining collateral, and deletes the CDP. This will fail if the caller does not have enough DAI and MKR to wipe all debt.
+`cdp.shut()` wipes all remaining dai, frees all remaining collateral, and deletes the CDP. This will fail if the caller does not have enough DAI to wipe all the dai debt and enough MKR to pay for all the accrued stability fee
 
 ```js
 return await cdp.shut();
