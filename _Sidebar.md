@@ -35,6 +35,8 @@
 
 1. [DSProxy](https://github.com/makerdao/dai.js/wiki/Using-DS-Proxy)
 
+1. [Web3 Service](https://github.com/makerdao/dai.js/wiki/Web3-Service)
+
 #### Plugins 
 
 1. [Basic usage]()
