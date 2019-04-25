@@ -41,7 +41,7 @@
 
 1. [Basic usage](https://github.com/makerdao/dai.js/wiki/Basic-Usage-(Plugins))
 
-1. [Links to available plugins]()
+1. [Links to available plugins](https://github.com/makerdao/dai.js/wiki/Links-to-available-plugins)
 
 1. [Building your own plugin](https://github.com/makerdao/dai.js/wiki/Building-a-plugin)
 
