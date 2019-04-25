@@ -43,7 +43,7 @@
 
 1. [Links to available plugins]()
 
-1. [Building your own plugin]()
+1. [Building your own plugin](https://github.com/makerdao/dai.js/wiki/Building-a-plugin)
 
 
 #### Developing
