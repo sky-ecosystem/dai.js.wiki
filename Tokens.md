@@ -2,7 +2,7 @@
 
 Get a token object through the getToken(tokenSymbol) function on the tokenService.
 
-The list of tokens that can be passed into getToken() are: DAI, MKR, WETH, PETH, ETH (this list can also be obtained with tokenService.getTokens(). This function returns a string representation of the token symbol, e.g. 'DAI', which can also be passed into getToken).
+The list of tokens that can be passed into `getToken()` are: DAI, MKR, WETH, PETH, ETH (this list can also be obtained with `tokenService.getTokens()`. This function returns a string representation of the token symbol, e.g. 'DAI', which can also be passed into `getToken`).
 
 ```js
 const tokenService = maker.service('token');
@@ -11,7 +11,7 @@ const weth = tokenService.getToken(WETH);
 const peth = tokenService.getToken(PETH);
 ```
 
-The below methods can be called on any token object, except for deposit and withdraw are for Weth only, and join and exit are for Peth only.
+The below methods can be called on any token object, except for `deposit` and `withdraw` are for Weth only, and `join` and `exit` are for Peth only.
 
 ### allowance
 
@@ -19,8 +19,8 @@ The below methods can be called on any token object, except for deposit and with
 const allowance = await dai.allowance('0x...owner', '0x...spender');
 ```
 * Params:
-- tokenOwner - address of token owner
-- spender - address of token spender
+- `tokenOwner` - address of token owner
+- `spender` - address of token spender
 * Returns: promise (resolves to token allowance)
 
 `allowance` returns a [currency unit](https://makerdao.com/documentation/#units) representing the token allowance.
@@ -66,7 +66,7 @@ return await dai.approve('0x...f00', DAI(10));
 - amount - amount of token to allow
 * Returns: promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
-`approve` approves the spending address to spend up to amount of msg.sender's tokens.
+`approve` approves the spending address to spend up to `amount` of `msg.sender`'s tokens.
 
 ### approveUnlimited
 
@@ -77,7 +77,7 @@ return await dai.approveUnlimited('0x...f00');
 * Params: address of token spender
 * Returns: promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
-`approveUnlimited` approves the spending address to spend the maximum amount of msg.sender's tokens.
+`approveUnlimited` approves the spending address to spend the maximum amount of `msg.sender`'s tokens.
 
 ### transfer
 
@@ -89,7 +89,7 @@ return await dai.transfer('0x...f00', DAI(10));
 - amount - amount of token to send
 * Returns: promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
-`transfer` transfers amount of token to to address.
+`transfer` transfers `amount` of token to `to` address.
 
 ### transferFrom
 
@@ -114,7 +114,7 @@ return await weth.deposit(ETH(10));
 * Params: amount of Eth to deposit
 * Returns: promise (resolves to [transactionObject](https://makerdao.com/documentation/#transactions) once mined)
 
-`deposit` converts amount of Eth to amount of Weth.
+`deposit` converts `amount` of Eth to `amount` of Weth.
 
 ### withdraw (WETH only)
 
