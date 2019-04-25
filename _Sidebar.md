@@ -39,7 +39,7 @@
 
 #### Plugins 
 
-1. [Basic usage]()
+1. [Basic usage](https://github.com/makerdao/dai.js/wiki/Basic-Usage-(Plugins))
 
 1. [Links to available plugins]()
 
