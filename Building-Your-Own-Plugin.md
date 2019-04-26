@@ -1,10 +1,10 @@
 ## Summary
 
-Using the Dai Plugin Template to build your own plugin. 
+Use the Dai Plugin Template to build your own plugin. 
 
 ### Getting Started
 
-First, fork [this](https://github.com/makerdao/dai-plugin-template) repository and replace the sample code with your own code. Check `src/SampleService.js` and `src/index.js` for examples of how to structure your services and configuration.
+The firs step to create your own plugin is to fork [this](https://github.com/makerdao/dai-plugin-template) repository and replace the sample code with your own code. Check `src/SampleService.js` and `src/index.js` for examples of how to structure your services and configuration.
 
 ### Installation
 
