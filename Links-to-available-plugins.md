@@ -6,3 +6,6 @@
 1. [eth2dai Direct Plugin](https://github.com/makerdao/dai-plugin-eth2dai-direct): A dai.js plugin for atomic trading on maker OTC.
 1. [Maker OTC Plugin](https://github.com/makerdao/dai-plugin-maker-otc): A dai.js plugin for interacting with the maker OTC contract.
 1. [Config Plugin](https://github.com/makerdao/dai-plugin-config): A plugin for retrieving configuration objects to be used to create Dai.js Maker instances.
+
+
+If you build your own plugin with Dai.js, please reach out to get it added to the list! 
