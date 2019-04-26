@@ -1,4 +1,4 @@
-## Plugin List 
+## Dai.js Plugin List 
 
 1. [Trezor Plugin](https://github.com/makerdao/dai-plugin-trezor-web): A Plugin for using Trezor with dai.js in a browser environment.
 1. [Ledger Plugin](https://github.com/makerdao/dai-plugin-ledger-web): A Dai.js plugin for using Ledger in a browser environment.
