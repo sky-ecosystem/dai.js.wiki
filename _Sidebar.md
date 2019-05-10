@@ -1,7 +1,7 @@
 
 ### The Dai.js Library
 
-1. [Introduction to Dai.js](https://github.com/makerdao/dai.js/wiki)
+1. [Introduction to Dai.js](https://github.com/makerdao/dai.js/wiki/Home)
 
 1. [Getting Started](https://github.com/makerdao/dai.js/wiki/Getting-Started)
 
