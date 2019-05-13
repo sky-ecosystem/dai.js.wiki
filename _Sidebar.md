@@ -9,7 +9,7 @@
 
 1. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
-1. [Collateralized Debt Position (CDP)](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position)
+1. [Collateralized Debt Position](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position)
 
 1. [Tokens](https://github.com/makerdao/dai.js/wiki/Tokens)
 
@@ -39,7 +39,7 @@
 
 #### Plugins 
 
-1. [Basic usage](https://github.com/makerdao/dai.js/wiki/Basic-Usage-(Plugins))
+1. [Basic usage](https://github.com/makerdao/dai.js/wiki/Basic-Usage)
 
 1. [Links to available plugins](https://github.com/makerdao/dai.js/wiki/Links-to-available-plugins)
 
