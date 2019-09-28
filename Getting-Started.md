@@ -12,6 +12,9 @@ import Maker from '@makerdao/dai';
 const Maker = require('@makerdao/dai');
 ```
 **UMD**
+
+This library is also usable as a [UMD module](https://github.com/umdjs/umd), which you can build with `npm run build:frontend`.
+
 ```js 
 <script src="./dai.js" />
 
@@ -26,7 +29,6 @@ Maker.create('http',{
   .then(cdp => console.log(cdp.id));
 </script>
 ```
-This library is also accessible as a [UMD module](https://github.com/umdjs/umd).
 
 ## **Quick Example**
 
