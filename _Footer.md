@@ -1,0 +1,1 @@
+If you have any questions regarding Dai.js, please reach out to us on the [#dev](https://chat.makerdao.com/channel/dev) channel in chat.makerdao.com.  
