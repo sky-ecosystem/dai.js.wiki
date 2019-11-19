@@ -29,6 +29,8 @@
 
 #### Advanced Usage
 
+1. [Advanced Configuration](https://github.com/makerdao/dai.js/wiki/Advanced-Configuration)
+
 1. [Exchange Service](https://github.com/makerdao/dai.js/wiki/Exchange-Service)
 
 1. [Multiple Accounts](https://github.com/makerdao/dai.js/wiki/Using-Multiple-Accounts)
