@@ -1,3 +1,5 @@
+> 💡Note that this page is for Single-Collateral Sai. It will be updated soon to reflect Multi-Collateral Dai.
+
 After using a [Maker instance](Maker) to either open a new CDP or retrieve an existing one, you can use the returned `cdp` object to call functions on it.
 
 ## Properties
