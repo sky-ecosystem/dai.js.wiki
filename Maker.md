@@ -84,6 +84,8 @@ const priceService = maker.service('price');
 
 ## openCdp
 
+> 💡Note that this method applies to Single-Collateral Sai only. It will be updated soon for Multi-Collateral Dai.
+
 **Params:** none
 
 - **Returns:** promise (resolves to new CDP object once mined)
@@ -96,6 +98,8 @@ const newCdp = await maker.openCdp();
 ```
 
 ## getCdp
+
+> 💡Note that this method applies to Single-Collateral Sai only. It will be updated soon for Multi-Collateral Dai.
 
 **Params:** CDP ID (integer)
 
