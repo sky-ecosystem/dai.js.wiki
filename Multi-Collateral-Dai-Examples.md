@@ -19,8 +19,8 @@ const maker = await Maker.create('http', {
 ```js
 const manager = maker.service('mcd:cdpManager')
 const proxyAddress = maker.service('proxy').currentProxy()
-const ids = await manager.getCdpIds(proxyAddress)
-const vault = await manager.getCdp(ids[0])
+const data = await manager.getCdpIds(proxyAddress) // returns list of { id, ilk } objects
+const vault = await manager.getCdp(data[0].id)
 console.log([
   vault.collateralAmount.toString(),
   vault.collateralValue.toString(), // value in USD given current price feed values
