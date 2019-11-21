@@ -29,3 +29,4 @@ console.log([
   vault.liquidationPrice
 ].map(x => x.toString())
 ```
+The values in the array above are [[Currency units]].
