@@ -12,3 +12,5 @@ Dai.js is a JavaScript library that makes it easy to build applications on top o
 ## Examples
 
 For example code that uses the library, check out these [integration examples](https://github.com/makerdao/integration-examples) or the [Dai react template](https://github.com/ethanbennett/dai-react-template).
+
+Also see [[Multi-Collateral Dai Examples]].
