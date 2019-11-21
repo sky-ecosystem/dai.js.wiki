@@ -1,0 +1,31 @@
+## Setup
+
+MCD support in Dai.js is currently implemented as a plugin. This may change in the future. For now, you include the plugin in a Maker instance like this:
+
+```js
+import McdPlugin from '@makerdao/dai-plugin-mcd'
+import Maker from '@makerdao/dai'
+
+const maker = await Maker.create('http', {
+  // the usual configuration options go here...
+  plugins: [
+    [McdPlugin, {}] // the second argument can be used to pass options to the plugin
+  ]
+});
+```
+
+### Look up information on vaults created in the [Oasis Borrow](https://oasis.app/borrow) UI
+
+```js
+const proxyAddress = maker.service('proxy').currentProxy()
+const manager = maker.service('mcd:cdpManager')
+const ids = await manager.getCdpIds()
+const vault = await manager.getCdp(ids[0])
+console.log([
+  vault.collateralAmount.toString(),
+  vault.collateralValue.toString(), // value in USD given current price feed values
+  vault.debtValue.toString(),
+  vault.collateralizationRatio().toString(),
+  vault.liquidationPrice().toString()
+])
+```
