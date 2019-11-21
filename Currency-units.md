@@ -5,7 +5,7 @@ Most methods that return numerical values return them wrapped in one of these cl
 There are two types:
 
 - **currency units**, which represent an amount of a type of currency
-- **price units**, which represent an exchange rate between two currencies.
+- **price units**, aka currency ratios, which represent an exchange rate between two currencies.
 
 The classes that begin with `USD` are price units; e.g. `USD_ETH` represents the price of ETH in USD.
 Useful instance methods:
