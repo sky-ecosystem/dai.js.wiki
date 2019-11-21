@@ -17,9 +17,9 @@ const maker = await Maker.create('http', {
 ### Look up information on vaults created in the [Oasis Borrow](https://oasis.app/borrow) UI
 
 ```js
-const proxyAddress = maker.service('proxy').currentProxy()
 const manager = maker.service('mcd:cdpManager')
-const ids = await manager.getCdpIds()
+const proxyAddress = maker.service('proxy').currentProxy()
+const ids = await manager.getCdpIds(proxyAddress)
 const vault = await manager.getCdp(ids[0])
 console.log([
   vault.collateralAmount.toString(),
