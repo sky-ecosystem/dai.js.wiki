@@ -9,19 +9,13 @@
 
 1. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
-1. [[Single-Collateral Dai]]
+1. [[Multi-Collateral Dai Examples]]
 
-1. [Collateralized Debt Position](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position)
+1. [[Single-Collateral Dai]]
 
 1. [Tokens](https://github.com/makerdao/dai.js/wiki/Tokens)
 
 1. [Price Service](https://github.com/makerdao/dai.js/wiki/Price-Service)
-
-1. [ETH CDP Service](https://github.com/makerdao/dai.js/wiki/ETH-CDP-Service)
-
-1. [Token Conversion](https://github.com/makerdao/dai.js/wiki/Token-Conversion)
-
-1. [System Status](https://github.com/makerdao/dai.js/wiki/System-Status)
 
 1. [Currency Units](https://github.com/makerdao/dai.js/wiki/Currency-units)
 
