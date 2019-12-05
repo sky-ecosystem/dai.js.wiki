@@ -3,6 +3,8 @@
 Retrieve the OasisExchangeService (or alternative implementation) through `Maker.service('exchange')`.
 The exchange service allows to buy and sell DAI, MKR, and other tokens. The default OasisExchangeService implementation uses the OasisDEX OTC market for this.
 
+Requires one of the exchange [plugins](https://github.com/makerdao/dai.js/wiki/Links-to-available-plugins) to be in use.
+
 ```js
 const exchange = maker.service('exchange');
 ```
