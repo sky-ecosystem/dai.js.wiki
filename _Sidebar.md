@@ -9,6 +9,8 @@
 
 1. [Maker](https://github.com/makerdao/dai.js/wiki/Maker)
 
+1. [Single-Collateral Dai]
+
 1. [Collateralized Debt Position](https://github.com/makerdao/dai.js/wiki/Collateralized-Debt-Position)
 
 1. [Tokens](https://github.com/makerdao/dai.js/wiki/Tokens)
