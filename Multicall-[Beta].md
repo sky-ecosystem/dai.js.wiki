@@ -88,4 +88,33 @@ This above schema example illustrates how several base observables are generated
 
 ### registerSchema()
 
-Before any calls can be made, the service must first register these schemas
+Before any calls can be made, the service must first register these schemas. This is done using the `registerSchema()` function which takes either an array of schemas or an object mapping of schemas.
+
+```javascript
+multicallService.registerSchemas([cdpManagerCdpi, cdpManagerIlks, vatIlks]);
+```
+
+### watchObservable()
+
+Once registered, we are now able to query the service for the observable API using the `watchObservable()` function. It follows a very simple pattern where the first argument is the observable key, the subsequent arguments are the arguments to the contract call as specified by the schema's `generate()` function.
+
+What is returned is an observable object which can then be subscribed to as explained in the RxJS section.
+
+```javascript
+multicallService.watchObservable('vaultsCreated')
+                          .subscribe(value => console.log("Total Vaults:", value));
+
+// Prints below each time a new vault is created
+Total Vaults: 1,
+Total Vaults: 2,
+Total Vaults: 3,
+...
+
+const vaultId = 1;
+const vaultType$ = multicallService.watchObservable('vaultType', vaultId); // $ on a const name indicates that it is an observable
+
+vaultType$.subscribe(v => console.log(v)); // => "ETH-A"
+vaultType$.unsubscribe(); // no longer make requests
+```
+
+The multicall service also provides 
