@@ -174,6 +174,48 @@ multicallService.watchObservable('savingsDaiByAddress', '0xDEAD...BEEF');
 ```
 The generate function must return an object specifying two values keyed by `dependencies` and `computed` respectively. The dependency function can either return an array as shown above or a function which will return an array. We will see the function example later on. The two-dimensional dependency array is a list of multiple calls which contain further nested dependencies. The first index for each entry in the list must be an observable key and subsequent values in an entry are arguments for that call. If however, a subsequent value is another array, it is inferred as a dependency and will produce an observable value that will pipe its call into the arguments list for that entry. 
 
-In simpler terms, an observable for the `PROXY_ADDRESS` schema will be created first and then a subsequent observable will be created for the `SAVINGS_DAI` schema which takes the result of the `PROXY_ADDRESS` as an argument in its call.
+In simpler terms, the `PROXY_ADDRESS` schema is recognised as a dependency of `SAVINGS_DAI` and evaluated first producing an observable producing an address. When an address is produced, `SAVINGS_DAI` will take the address as an argument in its call giving us the expected value.
 
+Extending this further to calculate the user's dai balance locked into savings, we must compute the product of the user's balance defined in the Pot contract, `savingsDai` as above, (`pot`), and the `savingsRateAccumulator`, (`chi`). It looks like:
 
+```javascript
+const daiLockedInDsr = {
+  generate: address => ({
+    dependencies: [
+      [SAVINGS_DAI, [PROXY_ADDRESS, address]],
+      [SAVINGS_RATE_ACCUMULATOR]
+    ],
+    computed: (savingsDai, savingsRateAccumulator) => {
+      return savingsDai.times(savingsRateAccumulator);
+    }
+  })
+};
+```
+
+In this example, we can see that the dependency array consists of two entries corresponding with two results in the computed function. Similar to before, we are doing the wiring behind the scenes to retrieve the users proxy address and using the result to retrieve the user's savings balance while also fetching the savingsRateAccumulator. The resulting observable will then return a value corresponding to the result of the computed function for the two values.
+
+```javascript
+multicallService.watchObservable('daiLockedInDsr`, '0xDEAD...BEEF');
+```
+
+This last example shows how we can use the internal dai.js service architecture to access information in the schema to specify an even simpler API call. Essentially we can remove the requirement to pass the users address in the generate function and fetch it internally by binding the multicall service's `get` function into the value referenced by the dependency key when that value is a function.
+
+```javascript
+export const daiLockedInDsr = {
+  generate: () => ({
+    dependencies: ({ get }) => [
+      [SAVINGS_DAI, [PROXY_ADDRESS, get('web3').currentAddress()]],
+      [SAVINGS_RATE_ACCUMULATOR]
+    ],
+    computed: (savingsDai, savingsRateAccumulator) => {
+      return savingsDai.times(savingsRateAccumulator));
+    }
+  })
+};
+```
+
+As is shown, we can use the `get()` to find the `web3` service and get the current connected address. This results in us only having to call the API call for `daiLockedInDsr` like:
+
+```javascript
+multicallService.watchObservable('daiLockedInDsr');
+```
