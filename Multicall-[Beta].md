@@ -117,8 +117,63 @@ vaultType$.subscribe(v => console.log(v)); // => "ETH-A"
 vaultType$.unsubscribe(); // no longer make requests
 ```
 
-The multicall service also provides a useful function `latest()` which returns a promise on the next observed value. This comes in handy for some calls which we don't expect to change over time. `'vaultType'` is one of these values as a vault cannot change it's underlying collateral-type.
+The multicall service also provides a useful function `latest()` which returns a promise on the next observed value. This comes in handy for some calls which we don't expect to change over time. `'vaultType'` is one of these values as a vault cannot change its underlying collateral-type.
 
 ```javascript
 console.log(await multicallService.latest('vaultType', vaultId); // => "ETH-A"
 ```
+
+### Computed Schema
+
+The utility of creating observables for all smart-contract data endpoints is useful as it very easily allows us to observe the state of the entire system. The downside having only base observables is that some smart-contract calls are dependent on the output from other smart-contract calls.
+
+For instance, the maker protocol requires a user to use a proxy contract in order to use the functions of the system. In order to call some of these functions with base observables, we would first have to call the proxy contract to get the users proxy address first and then make the calls we want to make. 
+
+This requires a lot of wiring of different function calls and subscriptions and would be far more trouble than it's probably worth if we were to do this on the frontend. To get around this, we can create a `computed` schema, to internalise this "wiring" of calls by composing separate base observables together and defining what to do with their outputs. 
+
+This is even more useful for a second reason as many call endpoints in smart-contract systems produce results which are only factors of abstract values which are only realised when some function is applied to them. The example in the maker protocol for this is how debt for a single vault is measured as the product of the `debt-scaling-factor` (`rate`) and it's `encumbered debt` (`art`). Computed schemas allow for these relationships to be described and once registered through the service like the `base` schemas are, produce an API call no different to the `base` calls.
+
+Starting simply, below are two base schemas which we will use to create a computed schema. 
+
+```javascript
+const PROXY_ADDRESS = 'proxyAddress';
+const proxyRegistryProxies = {
+  generate: address => ({
+    id: `PROXY_REGISTRY.proxies(${address})`,
+    contractName: 'PROXY_REGISTRY',
+    call: ['proxies(address)(address)', address]
+  }),
+  returns: [[PROXY_ADDRESS]]
+};
+
+export const potpie = {
+  generate: proxyAddress => ({
+    id: `MCD_POT.pie(${proxyAddress})`,
+    contractName: 'MCD_POT',
+    call: ['pie(address)(uint256)', proxyAddress]
+  }),
+  returns: [[SAVINGS_DAI, fromWei]]
+};
+```
+
+`proxyRegistryProxies` will produce a base observable which will return the proxy address for a users address. `potpie` will take a proxy address that returns the amount of savings the user has collecting interest in the dai savings rate system. Connecting these together as a computed schema looks like so:
+
+```javascript
+const SAVINGS_DAI_BY_ADDRESS = 'savingsDaiByAddress';
+const savingsDaiByAddress = {
+  generate: address => ({
+    dependencies: [[SAVINGS_DAI, [PROXY_ADDRESS, address]]],
+    computed: savingsDai => savingsDai
+  })
+};
+```
+There are a number of differences in comparison to the base schema shown earlier. The name of the schema, `savingsDaiByAddress` will become the observable key, unlike the base schema where they are defined in the returns array. The generate function is the same as before and the args specified in this function become the expected arguments in the API call which would be:
+
+```javascript
+multicallService.watchObservable('savingsDaiByAddress', '0xDEAD...BEEF');
+```
+The generate function must return an object specifying two values keyed by `dependencies` and `computed` respectively. The dependency function can either return an array as shown above or a function which will return an array. We will see the function example later on. The two-dimensional dependency array is a list of multiple calls which contain further nested dependencies. The first index for each entry in the list must be an observable key and subsequent values in an entry are arguments for that call. If however, a subsequent value is another array, it is inferred as a dependency and will produce an observable value that will pipe its call into the arguments list for that entry. 
+
+In simpler terms, an observable for the `PROXY_ADDRESS` schema will be created first and then a subsequent observable will be created for the `SAVINGS_DAI` schema which takes the result of the `PROXY_ADDRESS` as an argument in its call.
+
+
