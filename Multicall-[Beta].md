@@ -1,11 +1,16 @@
 The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly run-time constructed API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
 
+### Starting the watcher
+To begin, call `multicallService.start()`. This initialises the watcher and will do an initial data fetch on any registered calls already defined.
+
+## Constructing the framework
+
 The multicall service requires the specification of `schemas` which are divided into two types of javascript objects, `base` and `computed`. Both schema types produce what are known as `observables` which are a product of the `Rxjs` library. 
 
-## RxJS
+### RxJS
 An RxJS observable can be thought of as a data stream which can be subscribed to with a callback providing a new value each time a new value is pushed onto the stream. In the context of the multicall service, a `base` or `computed` observable is an abstraction of some value in a smart-contract across time. These observables can then be subscribed to in our frontends, enabling the observation of contract data in real-time without having to fetch the data manually. Observables can also be the composition of other observables. This means we can define some operation like the product of two observables and be able to subscribe to it. An example would be having two observables A and B which produce some numerical values which change across time. We can create an observable C which will give us A * B for each new value that is observed in A or B.
 
-## Base schema
+### Base schema
 A base schema specifies a contract call. This schema requires the 
 
 - name of the contract as specified in the dai.js configuration
@@ -80,3 +85,7 @@ export const vatIlks = {
 ```
 
 This above schema example illustrates how several base observables are generated from a single contract call. For each return value specified in the call string, there is a corresponding observable key and callback pair specified in the returns array.
+
+### registerSchema()
+
+Before any calls can be made, the service must first register these schemas
