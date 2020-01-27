@@ -117,4 +117,8 @@ vaultType$.subscribe(v => console.log(v)); // => "ETH-A"
 vaultType$.unsubscribe(); // no longer make requests
 ```
 
-The multicall service also provides 
+The multicall service also provides a useful function `latest()` which returns a promise on the next observed value. This comes in handy for some calls which we don't expect to change over time. `'vaultType'` is one of these values as a vault cannot change it's underlying collateral-type.
+
+```javascript
+console.log(await multicallService.latest('vaultType', vaultId); // => "ETH-A"
+```
