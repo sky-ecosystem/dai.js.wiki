@@ -1,6 +1,6 @@
 **NOTE** Still in beta, view the PR [here](https://github.com/makerdao/dai.js/pull/200)
 
-The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly run-time constructed API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
+The `multicall` service is used to aggregate multiple smart-contract calls into a more user-friendly run-time constructed API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
 
 ### Starting the watcher
 To begin, call `multicallService.start()`. This initialises the watcher and will do an initial data fetch on any registered calls already defined.
@@ -216,7 +216,7 @@ export const daiLockedInDsr = {
 };
 ```
 
-As is shown, we can use the `get()` to find the `web3` service and get the current connected address. This results in us only having to call the API call for `daiLockedInDsr` like:
+As is shown, we can use the `get()` to find the `web3` service and get the current connected address. This results in us only having to make the API call for `daiLockedInDsr` like:
 
 ```javascript
 multicallService.watchObservable('daiLockedInDsr');
