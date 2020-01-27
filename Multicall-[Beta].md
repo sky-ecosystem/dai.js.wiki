@@ -15,7 +15,7 @@ A base schema specifies a contract call. This schema requires the
 
 As an example, to construct the schema to get the number of vaults that exist, we must call the [cdpManager contract](https://github.com/makerdao/dss-cdp-manager/blob/master/src/DssCdpManager.sol#L24) which is keyed as `CDP_MANAGER` in the [addresses](https://github.com/makerdao/dai.js/blob/dev/packages/dai-plugin-mcd/contracts/addresses/mainnet.json) file. 
 
-The function we must call is `cdpi()(uint256)`. FYI, the ordering and structure of these brackets is important. The first set of brackets will contain a sequence of types as arguments to the function. As there is none, in this case, there is no expected argument. The second set of brackets specifies the return value(s) which are expected. In this case, we are expecting back a number.
+The function we must call is `cdpi()(uint256)`. FYI, the ordering and structure of these brackets are important. The first set of brackets will contain a sequence of types as arguments to the function. As there is none, in this case, there is no expected argument. The second set of brackets specifies the return value(s) which are expected. In this case, we are expecting back a number.
 
 ```javascript
 // Observable name
@@ -37,8 +37,12 @@ const cdpManagerCdpi = {                  // schema name
 
 **Generate function** - As should be clear from the code example, the generate function produces an object. The purpose of using a function is for more flexible schema generation which we will see in further examples. 
 
-**Id** - The is used by the multicall service to identify subscriptions to the multicall watcher. It should be unique in context of how unique the call is. This means that if we have a call to map function, e.g [vat.ilks](https://github.com/makerdao/dss/blob/master/src/vat.sol), the id would be in that case `vat.ilks.<ilkName>` as there may be multiple ilks.
+**Id** - The is used by the multicall service to identify subscriptions to the multicall watcher. It should be unique in the context of how unique the call is. This means that if we have a call to map function, e.g [vat.ilks](https://github.com/makerdao/dss/blob/master/src/vat.sol), the id would be in that case `vat.ilks.<ilkName>` as there may be multiple ilks.
 
-**Contract Name** - This should reflect the name of the contract as specified in the configured addresses. 
+**Contract Name** - This should reflect the name of the contract as specified in the configured addresses. The service will retrieve the contract address to make a json-rpc call using the smart-contract service which enables address lookup based on contract name.
+
+**Schema Call array** - There's a specific structure for the call array. The first index must be a string value containing the contract call. Subsequent items in the array would be call parameters and should the be specified in relation to the first set of brackets. As there are no parameters needed for this call, the array only contains the call string.
+
+**Returns array** - This is an array of tuples which define the observable API call in the first index of the tuple array. The second item in the tuple is a callback function which is applied to the returned value.
 
 
