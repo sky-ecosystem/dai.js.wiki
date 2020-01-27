@@ -1,3 +1,5 @@
+**NOTE** Still in beta, view the PR [here](https://github.com/makerdao/dai.js/pull/200)
+
 The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly run-time constructed API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
 
 ### Starting the watcher
