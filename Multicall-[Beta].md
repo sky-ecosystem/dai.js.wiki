@@ -1,4 +1,4 @@
-The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
+The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly run-time constructed API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
 
 The multicall service requires the specification of `schemas` which are divided into two types of javascript objects, `base` and `computed`. Both schema types produce what are known as `observables` which are a product of the `Rxjs` library. 
 
@@ -37,7 +37,7 @@ const cdpManagerCdpi = {                  // schema name
 
 **Generate function** - As should be clear from the code example, the generate function produces an object. The purpose of using a function is for more flexible schema generation which we will see in further examples. 
 
-**Id** - The is used by the multicall service to identify subscriptions to the multicall watcher. It should be unique in the context of how unique the call is. This means that if we have a call to map function, e.g [vat.ilks](https://github.com/makerdao/dss/blob/master/src/vat.sol), the id would be in that case `vat.ilks.<ilkName>` as there may be multiple ilks.
+**Schema Id** - The is used by the multicall service to identify subscriptions to the multicall watcher. It should be unique in the context of how unique the call is. This means that if we have a call to map function, e.g [vat.ilks](https://github.com/makerdao/dss/blob/master/src/vat.sol), the id would be in that case `vat.ilks.<ilkName>` as there may be multiple ilks.
 
 **Contract Name** - This should reflect the name of the contract as specified in the configured addresses. The service will retrieve the contract address to make a json-rpc call using the smart-contract service which enables address lookup based on contract name.
 
@@ -45,4 +45,38 @@ const cdpManagerCdpi = {                  // schema name
 
 **Returns array** - This is an array of tuples which define the observable API call in the first index of the tuple array. The second item in the tuple is a callback function which is applied to the returned value.
 
+```javascript
+const VAULT_TYPE = 'vaultType'
+const cdpManagerIlks = {
+  generate: id => ({
+    id: `CDP_MANAGER.ilks(${id})`,
+    contractName: 'CDP_MANAGER',
+    call: ['ilks(uint256)(bytes32)', parseInt(id)]
+  }),
+  returns: [[VAULT_TYPE, bytesToString]]
+};
+```
 
+The above is a more complex example of how a base schema would be generated for a contract call with arguments. The function call specifies a vault id as an argument. We can see how the call takes an integer as an argument in the call array, relating to the `uint256` argument defined in the call string. We also see how it returns a bytes32 which is converted to a human-readable string in the returns tuple. 
+
+```javascript
+export const vatIlks = {
+  generate: ilkName => ({
+    id: `MCD_VAT.ilks(${ilkName})`,
+    contractName: 'MCD_VAT',
+    call: [
+      'ilks(bytes32)(uint256,uint256,uint256,uint256,uint256)',
+      toHex(ilkName)
+    ]
+  }),
+  returns: [
+    [TOTAL_ENCUMBERED_DEBT, BigNumber],
+    [DEBT_SCALING_FACTOR, fromRay],
+    [PRICE_WITH_SAFETY_MARGIN, fromRay],
+    [DEBT_CEILING, v => MDAI(v, 'rad')],
+    [DEBT_FLOOR, fromRad]
+  ]
+};
+```
+
+This above schema example illustrates how several base observables are generated from a single contract call. For each return value specified in the call string, there is a corresponding observable key and callback pair specified in the returns array.
