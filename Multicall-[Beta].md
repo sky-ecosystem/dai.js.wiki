@@ -1,0 +1,44 @@
+The `multicall` service is used to aggregate multiple smart-contract calls into a user-friendly API which can be easily consumed by frontend applications. The service leverages the [Multicall.js](https://github.com/makerdao/multicall.js) and [RxJS](https://rxjs-dev.firebaseapp.com/) libraries to provide live reactive data with minimal polling overhead that is necessary to visualise the state of blockchain dapps.
+
+The multicall service requires the specification of `schemas` which are divided into two types of javascript objects, `base` and `computed`. Both schema types produce what are known as `observables` which are a product of the `Rxjs` library. 
+
+## RxJS
+An RxJS observable can be thought of as a data stream which can be subscribed to with a callback providing a new value each time a new value is pushed onto the stream. In the context of the multicall service, a `base` or `computed` observable is an abstraction of some value in a smart-contract across time. These observables can then be subscribed to in our frontends, enabling the observation of contract data in real-time without having to fetch the data manually. Observables can also be the composition of other observables. This means we can define some operation like the product of two observables and be able to subscribe to it. An example would be having two observables A and B which produce some numerical values which change across time. We can create an observable C which will give us A * B for each new value that is observed in A or B.
+
+## Base schema
+A base schema specifies a contract call. This schema requires the 
+
+- name of the contract as specified in the dai.js configuration
+- name of the function call
+- arguments for that function call if required
+- label for the observable
+
+As an example, to construct the schema to get the number of vaults that exist, we must call the [cdpManager contract](https://github.com/makerdao/dss-cdp-manager/blob/master/src/DssCdpManager.sol#L24) which is keyed as `CDP_MANAGER` in the [addresses](https://github.com/makerdao/dai.js/blob/dev/packages/dai-plugin-mcd/contracts/addresses/mainnet.json) file. 
+
+The function we must call is `cdpi()(uint256)`. FYI, the ordering and structure of these brackets is important. The first set of brackets will contain a sequence of types as arguments to the function. As there is none, in this case, there is no expected argument. The second set of brackets specifies the return value(s) which are expected. In this case, we are expecting back a number.
+
+```javascript
+// Observable name
+const VAULTS_CREATED = 'vaultsCreated`
+
+const cdpManagerCdpi = {                  // schema name
+  generate: () => ({                                 // generate function
+    id: 'CDP_MANAGER.cdpi',                // schema id
+    contractName: 'CDP_MANAGER',   // schema contract
+    call: ['cdpi()(uint256)']                     // schema call array
+  }),
+  returns: [[VAULTS_CREATED]]         // returns array
+};
+```
+
+**Observable Name** - The observable name should be clear and concise. It should not conflict with any other observable name also specified. As the contract function `cdpi()` is not indicative of what it's return value is meant to represent it is good practice to name the observable to something which is. 
+
+**Schema Name** -  Naming the base schema object can be anything but one convention to use is camelCasing and concatenating the contract name and function to be called.
+
+**Generate function** - As should be clear from the code example, the generate function produces an object. The purpose of using a function is for more flexible schema generation which we will see in further examples. 
+
+**Id** - The is used by the multicall service to identify subscriptions to the multicall watcher. It should be unique in context of how unique the call is. This means that if we have a call to map function, e.g [vat.ilks](https://github.com/makerdao/dss/blob/master/src/vat.sol), the id would be in that case `vat.ilks.<ilkName>` as there may be multiple ilks.
+
+**Contract Name** - This should reflect the name of the contract as specified in the configured addresses. 
+
+
