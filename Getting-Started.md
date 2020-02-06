@@ -1,3 +1,7 @@
+> 💡We are in the process of updating our documentation for Multi-Collateral Dai.  
+> This page is for Single-Collateral Dai.
+> For now, please check out [[Multi-Collateral Dai Examples]].
+
 ## **Installation**
 
 Install the package with npm in your terminal:
