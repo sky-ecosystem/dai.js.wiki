@@ -1,1 +1,1 @@
-Please visit https://docs.makerdao.com/building-with-maker/daijs for documentation.
+Please visit https://docs.makerdao.com/build/dai.js for documentation.
